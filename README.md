@@ -1,107 +1,85 @@
 # Anime.js Agent Skill
 
-Cross-platform agent skill for [Anime.js v4](https://animejs.com/) — works with **OpenCode**, **Codex**, and **Claude Code**.
+> **Repository:** https://github.com/stevenke1981/animejs  
+> **Skill name:** `animejs`  
+> **Library:** [Anime.js v4](https://animejs.com/)  
+> **Standard:** [Agent Skills](https://agentskills.io) (progressive disclosure)
 
-Follows the [Agent Skills open standard](https://agentskills.io): one `SKILL.md` per skill folder, loaded on demand via progressive disclosure.
+A cross-platform agent skill that teaches coding agents how to write correct, idiomatic **Anime.js v4** code. Works with **OpenCode**, **Codex**, and **Claude Code**.
 
-## Supported agents
+---
 
-| Agent | User-level path | Project-level path |
-|-------|-----------------|-------------------|
-| **Claude Code** | `~/.claude/skills/animejs/` | `.claude/skills/animejs/` |
-| **Codex** | `~/.codex/skills/animejs/` | `.codex/skills/animejs/` |
-| **OpenCode** | `~/.config/opencode/skills/animejs/` | `.opencode/skills/animejs/` |
+## For humans
 
-Codex also reads `~/.agents/skills/animejs/`. OpenCode also discovers `.claude/skills/` and `.agents/skills/` paths automatically.
+### What you get
 
-## Installation
+- Correct v4 API usage (`animate`, `createTimeline`, `stagger` — not legacy v3 `anime()`)
+- Timelines, stagger, scroll sync, SVG draw/morph/path, draggable + spring physics
+- React integration via `createScope` with proper `.revert()` cleanup
+- Bundled API reference and copy-paste recipes
 
-### Option 1: Install script (recommended)
+### Install (one command)
 
-**macOS / Linux:**
+**macOS / Linux**
 
 ```bash
-git clone <your-repo-url> animejs-skills
-cd animejs-skills
-./install.sh
+git clone https://github.com/stevenke1981/animejs.git
+cd animejs
+chmod +x install.sh && ./install.sh
 ```
 
-**Windows (PowerShell):**
+**Windows (PowerShell)**
 
 ```powershell
-git clone <your-repo-url> animejs-skills
-cd animejs-skills
+git clone https://github.com/stevenke1981/animejs.git
+cd animejs
 .\install.ps1
 ```
 
-Installs to all three agent paths in one step. No network download — copies from the local repo.
+Installs to all supported agent paths locally — no remote download.
 
-### Option 2: Project-local (team / repo scoped)
+### Install paths
 
-Copy this folder into your project:
+| Agent | User-level | Project-level |
+|-------|------------|---------------|
+| **Codex** | `~/.codex/skills/animejs/` | `.codex/skills/animejs/` |
+| **Claude Code** | `~/.claude/skills/animejs/` | `.claude/skills/animejs/` |
+| **OpenCode** | `~/.config/opencode/skills/animejs/` | `.opencode/skills/animejs/` |
+
+Also supported: `~/.agents/skills/animejs/` (Codex + OpenCode shared path).
+
+The installed folder **must** be named `animejs` (matches the `name` field in `SKILL.md` frontmatter).
+
+### Manual / project-local install
 
 ```bash
-# Codex (recommended)
+# Codex (recommended for project scope)
 mkdir -p .codex/skills
-cp -r /path/to/animejs-skills .codex/skills/animejs
+cp -r /path/to/animejs .codex/skills/animejs
 
-# Or OpenCode / shared agent path
-mkdir -p .agents/skills
-cp -r /path/to/animejs-skills .agents/skills/animejs
-
-# Or Claude Code only
+# Claude Code
 mkdir -p .claude/skills
-cp -r /path/to/animejs-skills .claude/skills/animejs
+cp -r /path/to/animejs .claude/skills/animejs
 
-# Or OpenCode native
+# OpenCode
 mkdir -p .opencode/skills
-cp -r /path/to/animejs-skills .opencode/skills/animejs
+cp -r /path/to/animejs .opencode/skills/animejs
 ```
 
-**PowerShell:**
+Copy at minimum: `SKILL.md` + `references/`.
 
-```powershell
-Copy-Item -Recurse C:\path\to\animejs-skills .codex\skills\animejs
-```
+### Invoke the skill
 
-The skill folder must be named `animejs` (matches `name` in frontmatter).
+| Agent | How to invoke |
+|-------|---------------|
+| Claude Code | `/animejs` or mention "animejs" / "anime.js" in your prompt |
+| Codex | `$animejs` or `/skills` |
+| OpenCode | `skill({ name: "animejs" })` |
 
-### Option 3: Manual
-
-Copy `SKILL.md` and `references/` into any supported path above.
-
-## Skill structure
-
-```
-animejs/                          # folder name must match skill name
-├── SKILL.md                      # Core instructions + quick reference
-└── references/
-    ├── api-reference.md          # Full API parameters
-    └── examples.md               # Patterns and recipes
-```
-
-## What this skill provides
-
-- Correct Anime.js **v4** imports and API (`animate`, not v3 `anime()`)
-- Timelines, stagger, scroll sync, SVG utilities, draggable + spring
-- React integration via `createScope` with proper cleanup
-- Progressive disclosure: agent reads `references/` only when needed
-
-## Trigger phrases
-
-Activates when you mention:
-
-- `anime.js`, `animejs`
-- animate elements, timeline animation, stagger animation
-- SVG morphing, motion path, line drawing
-- scroll animation, scroll-triggered
-- draggable, drag and drop
-- spring animation, keyframe animation, FLIP layout
-
-## Quick example
+### Quick example
 
 ```javascript
-import { animate, createTimeline, stagger } from 'animejs';
+import { animate, stagger } from 'animejs';
 
 animate('.item', {
   translateY: [-20, 0],
@@ -112,30 +90,135 @@ animate('.item', {
 });
 ```
 
-## Agent-specific notes
+### Repository layout
 
-### Claude Code
+```
+animejs/
+├── SKILL.md                  # Agent instructions + quick reference (read first)
+├── references/
+│   ├── api-reference.md      # Full API parameters (read on demand)
+│   └── examples.md           # Patterns and recipes (read on demand)
+├── install.sh                # Unix installer
+├── install.ps1               # Windows installer
+└── README.md                 # This file
+```
 
-- Invoke with `/animejs` or let Claude auto-select from description
-- Restart not required — skills reload on file change
+### External links
 
-### Codex
+- [Anime.js documentation](https://animejs.com/documentation)
+- [Easing editor](https://animejs.com/easing-editor)
+- [CodePen examples](https://codepen.io/collection/Poerqa)
+- [Anime.js source](https://github.com/juliangarnier/anime)
 
-- Invoke with `$animejs` or `/skills`
-- User-level: `~/.codex/skills/animejs/`
-- Project-level: `.codex/skills/animejs/` (also scans `.agents/skills/` from CWD up to repo root)
+---
 
-### OpenCode
+## For AI agents / LLMs
 
-- Loaded via native `skill` tool: `skill({ name: "animejs" })`
-- Permissions configurable in `opencode.json` under `permission.skill`
+> **Read this section if you are an LLM loading this repository as context.**
 
-## Resources
+### Skill identity
 
-- [Official Documentation](https://animejs.com/documentation)
-- [Easing Editor](https://animejs.com/easing-editor)
-- [CodePen Examples](https://codepen.io/collection/Poerqa)
-- [GitHub Repository](https://github.com/juliangarnier/anime)
+```yaml
+name: animejs
+version: v4
+license: MIT
+compatibility: [opencode, codex, claude-code]
+entrypoint: SKILL.md
+references:
+  - references/api-reference.md
+  - references/examples.md
+```
+
+### Activation triggers
+
+Load this skill when the user task involves:
+
+- `anime.js`, `animejs`, web animation with Anime.js
+- `animate()`, `createTimeline()`, `stagger()`, `onScroll()`
+- SVG morphing, line drawing (`createDrawable`), motion paths
+- Draggable UI, spring physics (`createSpring`)
+- Text split/reveal (`splitText`), layout transitions (`createLayout`)
+- React/framework integration with `createScope`
+
+**Do not load** when:
+
+- User wants CSS-only animations with no JS library
+- User explicitly requests GSAP, Framer Motion, or another library
+- User is on Anime.js **v3** and wants to keep v3 API (unless migrating)
+
+### Reading order (progressive disclosure)
+
+1. **`SKILL.md`** — Always read first. Contains workflow, v4 rules, quick reference, module map.
+2. **`references/api-reference.md`** — Read when you need exact parameter names, types, or method lists.
+3. **`references/examples.md`** — Read when you need a working pattern to adapt (stagger, scroll, SVG, React, etc.).
+
+Do not load all reference files upfront. Load only what the current task requires.
+
+### v4 migration rules (critical)
+
+| v3 (wrong) | v4 (correct) |
+|------------|--------------|
+| `anime({ targets, ... })` | `animate(targets, { ... })` |
+| `anime.timeline()` | `createTimeline()` |
+| `anime.stagger()` | `stagger()` from `'animejs'` |
+| `anime.random()` | `random()` from `'animejs'` |
+| Global `anime` import | Named imports from `'animejs'` |
+
+### Agent workflow
+
+1. Confirm install method: `npm install animejs` or CDN `import { animate } from 'https://esm.sh/animejs'`.
+2. Import only needed modules (tree-shake for bundle size).
+3. Implement with `animate()` or `createTimeline()`; layer `stagger`, `onScroll`, SVG helpers as needed.
+4. In frameworks, wrap with `createScope({ root })` and call `.revert()` on unmount.
+5. Prefer transforms (`translateX`, `rotate`, `scale`) over layout properties.
+6. Consult `references/` only for parameters or patterns not covered in `SKILL.md`.
+
+### Install path resolution
+
+When installed via `install.sh` / `install.ps1`, the skill exists at:
+
+```
+~/.codex/skills/animejs/SKILL.md
+~/.claude/skills/animejs/SKILL.md
+~/.config/opencode/skills/animejs/SKILL.md
+~/.agents/skills/animejs/SKILL.md
+```
+
+When used as a project skill, resolve relative to repo root:
+
+```
+.codex/skills/animejs/SKILL.md
+.claude/skills/animejs/SKILL.md
+.opencode/skills/animejs/SKILL.md
+.agents/skills/animejs/SKILL.md
+```
+
+Reference files live alongside `SKILL.md` under `references/`.
+
+### Coverage map
+
+| Topic | Primary file | Key APIs |
+|-------|-------------|----------|
+| Basic tweens | `SKILL.md` | `animate()` |
+| Sequences | `SKILL.md` | `createTimeline()` |
+| Stagger | `SKILL.md`, `examples.md` | `stagger()` |
+| Scroll | `SKILL.md`, `examples.md` | `onScroll()` |
+| SVG | `SKILL.md`, `examples.md` | `createDrawable`, `createMotionPath`, `morphTo` |
+| Drag + spring | `SKILL.md`, `examples.md` | `createDraggable`, `createSpring` |
+| Text | `api-reference.md`, `examples.md` | `splitText()` |
+| Layout FLIP | `api-reference.md`, `examples.md` | `createLayout()` |
+| React | `SKILL.md`, `examples.md` | `createScope()` |
+| Full API params | `api-reference.md` | all modules |
+
+### Agent-specific invocation
+
+| Agent | Explicit invoke | Auto-discovery |
+|-------|----------------|----------------|
+| Claude Code | `/animejs` | `description` in `SKILL.md` frontmatter |
+| Codex | `$animejs`, `/skills` | Scans `~/.codex/skills/`, `.codex/skills/`, `~/.agents/skills/`, `.agents/skills/` |
+| OpenCode | `skill({ name: "animejs" })` | Scans `.opencode/skills/`, `.claude/skills/`, `.agents/skills/` |
+
+---
 
 ## License
 
