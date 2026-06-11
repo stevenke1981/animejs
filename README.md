@@ -1,157 +1,134 @@
-# Anime.js Claude Skill
+# Anime.js Agent Skill
 
-A comprehensive Claude Code skill for [Anime.js v4](https://animejs.com/) - a lightweight JavaScript animation library with a simple yet powerful API.
+Cross-platform agent skill for [Anime.js v4](https://animejs.com/) — works with **OpenCode**, **Codex**, and **Claude Code**.
+
+Follows the [Agent Skills open standard](https://agentskills.io): one `SKILL.md` per skill folder, loaded on demand via progressive disclosure.
+
+## Supported agents
+
+| Agent | User-level path | Project-level path |
+|-------|-----------------|-------------------|
+| **Claude Code** | `~/.claude/skills/animejs/` | `.claude/skills/animejs/` |
+| **Codex** | `~/.codex/skills/animejs/` | `.codex/skills/animejs/` |
+| **OpenCode** | `~/.config/opencode/skills/animejs/` | `.opencode/skills/animejs/` |
+
+Codex also reads `~/.agents/skills/animejs/`. OpenCode also discovers `.claude/skills/` and `.agents/skills/` paths automatically.
 
 ## Installation
 
-### Option 1: Skills CLI
+### Option 1: Install script (recommended)
 
-Install using the [skills CLI](https://skills.sh/docs/cli):
-
-```bash
-npx skills add bowtiedswan/animejs-skills
-```
-
-### Option 2: Curl (one-liner)
-
-Run this in your terminal:
+**macOS / Linux:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/BowTiedSwan/animejs-skills/main/install.sh | bash
+git clone <your-repo-url> animejs-skills
+cd animejs-skills
+./install.sh
 ```
 
-Auto-detects Claude Code and installs the skill to `~/.claude/skills/animejs/`.
+**Windows (PowerShell):**
+
+```powershell
+git clone <your-repo-url> animejs-skills
+cd animejs-skills
+.\install.ps1
+```
+
+Installs to all three agent paths in one step. No network download — copies from the local repo.
+
+### Option 2: Project-local (team / repo scoped)
+
+Copy this folder into your project:
+
+```bash
+# Codex (recommended)
+mkdir -p .codex/skills
+cp -r /path/to/animejs-skills .codex/skills/animejs
+
+# Or OpenCode / shared agent path
+mkdir -p .agents/skills
+cp -r /path/to/animejs-skills .agents/skills/animejs
+
+# Or Claude Code only
+mkdir -p .claude/skills
+cp -r /path/to/animejs-skills .claude/skills/animejs
+
+# Or OpenCode native
+mkdir -p .opencode/skills
+cp -r /path/to/animejs-skills .opencode/skills/animejs
+```
+
+**PowerShell:**
+
+```powershell
+Copy-Item -Recurse C:\path\to\animejs-skills .codex\skills\animejs
+```
+
+The skill folder must be named `animejs` (matches `name` in frontmatter).
 
 ### Option 3: Manual
 
-Copy the `SKILL.md` and `references/` folder to your Claude skills directory:
+Copy `SKILL.md` and `references/` into any supported path above.
 
-```bash
-mkdir -p ~/.claude/skills/animejs
-cp SKILL.md ~/.claude/skills/animejs/
-cp -r references ~/.claude/skills/animejs/
-```
-
-## What This Skill Provides
-
-This skill equips Claude with deep knowledge of the Anime.js v4 animation library, enabling it to:
-
-- Write correct, idiomatic anime.js code
-- Create complex animation timelines and sequences
-- Implement scroll-triggered animations
-- Build draggable interfaces with spring physics
-- Animate SVG paths, shapes, and motion paths
-- Split and animate text (characters, words, lines)
-- Use advanced staggering techniques
-- Integrate properly with React and other frameworks
-
-## Skill Contents
+## Skill structure
 
 ```
-animejs-skills/
-├── SKILL.md                      # Main skill with overview and quick reference
+animejs/                          # folder name must match skill name
+├── SKILL.md                      # Core instructions + quick reference
 └── references/
-    ├── api-reference.md          # Complete API documentation
-    └── examples.md               # Common patterns and code recipes
+    ├── api-reference.md          # Full API parameters
+    └── examples.md               # Patterns and recipes
 ```
 
-## Documentation Coverage
+## What this skill provides
 
-### Core Animation APIs
-| API | Description |
-|-----|-------------|
-| `animate()` | Animate CSS, transforms, SVG, objects |
-| `createTimeline()` | Sequence multiple animations |
-| `createTimer()` | Synchronized timing callbacks |
-| `stagger()` | Distribute values across targets |
+- Correct Anime.js **v4** imports and API (`animate`, not v3 `anime()`)
+- Timelines, stagger, scroll sync, SVG utilities, draggable + spring
+- React integration via `createScope` with proper cleanup
+- Progressive disclosure: agent reads `references/` only when needed
 
-### Advanced Features
-| API | Description |
-|-----|-------------|
-| `createDraggable()` | Drag & drop with physics |
-| `onScroll()` | Scroll-triggered animations |
-| `createLayout()` | Auto layout animations (FLIP) |
-| `createScope()` | React integration & media queries |
-| `createAnimatable()` | Reactive property animations |
+## Trigger phrases
 
-### SVG Utilities
-| API | Description |
-|-----|-------------|
-| `morphTo()` | Shape morphing between paths |
-| `createDrawable()` | SVG line drawing animation |
-| `createMotionPath()` | Animate along SVG paths |
+Activates when you mention:
 
-### Text Utilities
-| API | Description |
-|-----|-------------|
-| `splitText()` | Split text into chars/words/lines |
+- `anime.js`, `animejs`
+- animate elements, timeline animation, stagger animation
+- SVG morphing, motion path, line drawing
+- scroll animation, scroll-triggered
+- draggable, drag and drop
+- spring animation, keyframe animation, FLIP layout
 
-### Easings
-- **Built-in**: linear, quad, cubic, quart, quint, sine, expo, circ, back, elastic, bounce (in/out/inOut variants)
-- **Custom**: Cubic Bezier, Steps, Linear (multi-point), Irregular
-- **Physics**: `createSpring()` for spring-based animations
+## Quick example
 
-### Utilities
-- DOM helpers: `$()`, `get()`, `set()`, `remove()`, `cleanInlineStyles()`
-- Math: `random()`, `clamp()`, `snap()`, `wrap()`, `lerp()`, `mapRange()`, `damp()`
-- Conversion: `degToRad()`, `radToDeg()`
-- Engine configuration and defaults
-
-## Trigger Phrases
-
-This skill activates when you mention:
-- "anime.js", "animejs"
-- "animate elements", "CSS animation with JS"
-- "timeline animation", "stagger animation"
-- "SVG morphing", "motion path", "line drawing"
-- "scroll animation", "scroll-triggered"
-- "draggable", "drag and drop"
-- "spring animation", "keyframe animation"
-
-## Quick Examples
-
-### Basic Animation
 ```javascript
-import { animate } from 'animejs';
-
-animate('.element', {
-  translateX: 250,
-  rotate: '1turn',
-  duration: 800,
-  ease: 'outExpo'
-});
-```
-
-### Timeline Sequence
-```javascript
-import { createTimeline } from 'animejs';
-
-createTimeline()
-  .add('.box-1', { x: 100 })
-  .add('.box-2', { x: 100 }, '<')  // Start with previous
-  .add('.box-3', { x: 100 }, '-=200');
-```
-
-### Staggered Animation
-```javascript
-import { animate, stagger } from 'animejs';
+import { animate, createTimeline, stagger } from 'animejs';
 
 animate('.item', {
   translateY: [-20, 0],
   opacity: [0, 1],
-  delay: stagger(100, { from: 'center' })
+  delay: stagger(100, { from: 'center' }),
+  duration: 600,
+  ease: 'outExpo'
 });
 ```
 
-### Scroll Animation
-```javascript
-import { animate, onScroll } from 'animejs';
+## Agent-specific notes
 
-animate('.element', {
-  translateX: [0, 500],
-  autoplay: onScroll({ target: '.element', sync: true })
-});
-```
+### Claude Code
+
+- Invoke with `/animejs` or let Claude auto-select from description
+- Restart not required — skills reload on file change
+
+### Codex
+
+- Invoke with `$animejs` or `/skills`
+- User-level: `~/.codex/skills/animejs/`
+- Project-level: `.codex/skills/animejs/` (also scans `.agents/skills/` from CWD up to repo root)
+
+### OpenCode
+
+- Loaded via native `skill` tool: `skill({ name: "animejs" })`
+- Permissions configurable in `opencode.json` under `permission.skill`
 
 ## Resources
 
