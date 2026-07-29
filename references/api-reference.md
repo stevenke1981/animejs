@@ -117,10 +117,12 @@ animate('circle', {
 
 #### Function-Based Values
 ```javascript
+import { animate, random } from 'animejs';
+
 animate('.el', {
   translateX: (el, i, total) => i * 50,
   rotate: (el, i, total) => {
-    return anime.random(-180, 180);
+    return random(-180, 180);
   }
 });
 ```

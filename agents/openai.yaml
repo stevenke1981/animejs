@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anime.js v4"
+  short_description: "Anime.js v4 animation expert for agents"
+  default_prompt: "Use $animejs to animate a hero section with staggered fade-in and scroll-triggered reveal."

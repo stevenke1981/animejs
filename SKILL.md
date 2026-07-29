@@ -6,11 +6,6 @@ description: >
   effects, layout transitions, or React integration with animejs. Triggers on: anime.js,
   animejs, animate elements, timeline animation, stagger animation, SVG morphing, motion path,
   scroll animation, draggable, spring animation, keyframe animation, FLIP layout.
-license: MIT
-compatibility: opencode, codex, claude-code
-metadata:
-  library-version: v4
-  docs: https://animejs.com/documentation
 ---
 
 # Anime.js v4
@@ -201,16 +196,11 @@ function AnimatedComponent() {
 | Framework scope | `createScope` |
 | Reactive props | `createAnimatable` |
 
-## Bundle sizes (min + gzip)
+## Bundle guidance
 
-| Module | Size |
-|--------|------|
-| Full | ~24.5 KB |
-| Animation | +5.2 KB |
-| Timeline | +0.55 KB |
-| Draggable | +6.4 KB |
-| Scroll | +4.3 KB |
-| SVG | ~0.35 KB |
+- With a modern bundler, import named exports from `animejs` and let tree shaking remove unused modules.
+- Without effective tree shaking, import only the needed subpaths, such as `animejs/animation`, `animejs/timeline`, `animejs/draggable`, `animejs/layout`, `animejs/scope`, `animejs/svg`, or `animejs/text`.
+- Measure the production bundle in the target application instead of relying on fixed size estimates, which vary by Anime.js version and build tooling.
 
 ## External links
 

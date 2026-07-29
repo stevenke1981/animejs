@@ -38,6 +38,33 @@ cd animejs
 
 Installs to all supported agent paths locally — no remote download.
 
+**Dry-run** (preview without writing):
+
+```bash
+./install.sh --dry-run      # macOS / Linux
+.\install.ps1 -DryRun       # Windows
+```
+
+Both installers copy `SKILL.md`, `references/`, and `agents/`, then run a SHA-256 validation pass to confirm every installed file matches the source.
+
+### Validate without touching live agent directories
+
+**Windows (PowerShell)**
+
+```powershell
+$tempRoot = Join-Path $env:TEMP "animejs-skill-smoke"
+.\install.ps1 -InstallRoot $tempRoot
+python .\scripts\validate_skill.py --source . --installed-root $tempRoot
+```
+
+**macOS / Linux**
+
+```bash
+temp_root="$(mktemp -d)"
+ANIMEJS_INSTALL_ROOT="$temp_root" ./install.sh
+python3 scripts/validate_skill.py --source . --installed-root "$temp_root"
+```
+
 ### Install paths
 
 | Agent | User-level | Project-level |
@@ -95,9 +122,13 @@ animate('.item', {
 ```
 animejs/
 ├── SKILL.md                  # Agent instructions + quick reference (read first)
+├── agents/
+│   └── openai.yaml           # Codex UI metadata
 ├── references/
 │   ├── api-reference.md      # Full API parameters (read on demand)
 │   └── examples.md           # Patterns and recipes (read on demand)
+├── scripts/
+│   └── validate_skill.py     # Schema, reference, and installed-hash validation
 ├── install.sh                # Unix installer
 ├── install.ps1               # Windows installer
 └── README.md                 # This file
